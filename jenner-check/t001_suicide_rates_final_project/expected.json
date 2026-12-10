@@ -1,0 +1,14 @@
+{
+  "_captured_at": "2026-12-10T05:26:53Z",
+  "_captured_run_id": "r_3ad44d72b9554e7cb4a3b305978e85da",
+  "status": "ok",
+  "exit_code": 0,
+  "log_contains": [
+    "NOTE: The data set DATA.SUICIDE has 96 observations and 10 variables.",
+    "NOTE: The data set WORK.PLOT2 has 16 observations and 6 variables.",
+    "NOTE: The data set WORK.PLOT5 has 24 observations and 6 variables.",
+    "NOTE: PROCEDURE SGPANEL used (Total process time):"
+  ],
+  "log_does_not_contain": ["ERROR:", "[JENNER-ERROR"],
+  "diagnostics": {"parse_warnings": [], "runtime_warnings": []}
+}

@@ -1,0 +1,422 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* library the script writes to */
+5          libname data '.';
+NOTE: Library DATA assigned path=..
+6
+7          /* stand-in for master.csv (the Kaggle suicide-rates file), same column layout after PROC IMPORT */
+8          data data.suicide;
+9          	infile datalines dlm='|' dsd truncover;
+10         	length country $14 sex $6 age $12 generation $16;
+11         	input country $ year sex $ age $ suicides_no population HDI_for_year gdp_per_capita____ generation $;
+12         	suicides_100k_pop = suicides_no * 100000 / population;
+13         	datalines;
+110        ;
+111        run;
+
+NOTE: The data set DATA.SUICIDE has 96 observations and 10 variables.
+NOTE: DATA statement used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+112
+113        * Ani Laliashvili;
+114        * Suicide Rates Dataset: https://www.kaggle.com/russellyates88/suicide-rates-overview-1985-to-2016;
+115
+116        * Description and Conclusions:
+117        * This analysis uses the suicide rates data which contains information on the number
+118         of suicides in 101 countries each year between 1985-2016, broken down by gender and the age group of victims,
+119         in addition to the population, the suicide rate per 100,000 people and the associated generation for each group,
+120         as well as the HDI index, GDP and GDP per capita for each country and year. Our analysis focuses on data from Argentina,
+121         United States, United Kingdom, Belgium, Brazil, Greece, Mexico and Singapore and aims to summarize the highest
+122         risk factors for suicide and relationships between national indices and suicide rates.
+123
+124         To conduct the analysis we first print 20 observations from the data, as well as the
+125         frequencies of observations for each country and year. Then we go on to analyze suicides per 100,000 people
+126         over time for all age groups and sexes. We find that, for each country, the suicide rates are mostly stable
+127         over time. The boxplot of suicides per 100,000 people shows that the mean suicide rates are different
+128         for each country – Belgium has the highest 20% suicide rate, while Greece has the lowest – under 5%. The suicide rate
+129         for all countries seems to not show a significant upward or downward trend.
+130
+131         When plotting the suicide rates by sex we see a clear relationship - males have had higher suicide rates (around 15%)
+132         throughout the period in question, while the suicide rates for females have been significantly lower - under 5%.
+133
+134         Individuals aged 75 and up have had the highest suicide rates throughout the period across all countries,
+135         but the rate has gone down significantly since the 1990s. On the other end, the lowest suicide rate is observed
+136         among children aged 5-14. These observations hold true for every country on a national level except for the
+137         United Kingdom. In the U.K., individuals aged 35-54 are most likely to commit suicide.  We also observe that over
+138         their lifetime the generation with the highest suicide rates across all nations is the Greatest Generation
+139         (G.I. Generation).
+140
+141         There is no clear relationship between GDP per capita and suicide rates across nations, but on a national level we see
+142         either upward (Mexico, Brazil), stable (Greece, Argentina, United States) or downward trend (Belgium, Singapore,
+143         United Kingdom) as the country’s GDP per capita increases.
+144
+145         Finally, from the correlation coefficients we can see that population is most highly correlated with the number of
+146         suicides, but the GDP per capita and HDI are also positively correlated with it even though
+147         the relationship is not as strong in this case.
+148
+149         Overall, the biggest risk factor for suicide seems to be male sex and age of 75+ in an individual. The risk increases with
+150         being a member of the Greatest Generation and being an inhabitant of Belgium. Additionally, population,
+151         HDI and GDP per capita are positively correlated with the number of suicides in the country.
+152
+153        * define library;
+154        * libname data is set in autoexec.sas;
+155
+156        * import dataset: data.suicide is created in autoexec.sas from inline sample rows (stand-in for master.csv);
+157
+158        proc sort data=data.suicide;
+159        	by country year sex;
+160        run;
+NOTE: There were 96 observations read from the data set DATA.SUICIDE.
+NOTE: The data set DATA.SUICIDE has 96 observations and 10 variables.
+NOTE: PROCEDURE SORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+161
+162        * View dataset;
+163        proc print data=data.suicide (obs=20);
+164        	by country year;
+165        run;
+
+NOTE: There were 20 observations read from the data set DATA.SUICIDE.
+NOTE: PROCEDURE PRINT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+166
+167        * View country frequency;
+168        proc freq data=data.suicide order=freq;
+169        	title Frequency of Observations by Country;
+170        	tables country / nopercent nocum;
+171        run;
+NOTE: PROCEDURE FREQ used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+172
+173        * Continue analysis on select countries with the same frequencies, but check that there are no missing
+174        values for any year and country;
+175        proc tabulate data=data.suicide;
+176        	title Frequency of Observations by Country and Year;
+177        	class year country;
+178        	tables year, country*n;
+179        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+180        				 	"Greece", "Mexico", "Singapore");
+181        	keylabel n="Freq";
+182        run;
+NOTE: PROCEDURE TABULATE used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+183
+184        * Analyze suicides by country and year;
+185        proc report data=data.suicide out=work.plot2;
+186        	title Suicides by Year;
+187        	column year country suicides_no population suicides_100k_pop_tot;
+188        	define year/group;
+189        	define country/group;
+190        	define suicides_no/analysis format=comma12.;
+191        	define population/analysis format=comma12.;
+192        	define suicides_100k_pop_tot/computed;
+193        	compute suicides_100k_pop_tot;
+194        		suicides_100k_pop_tot = _c3_ * 100000/_c4_;
+195        	endcomp;
+196        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+197        				 	"Greece", "Mexico", "Singapore");
+198        run;
+
+NOTE: There were 96 observations read from the data set DATA.SUICIDE.
+      WHERE country in ('Argentina', 'United States', 'United Kingdom', 'Belgium', 'Brazil', 'Greece', 'Mexico', 
+      'Singapore');
+NOTE: The data set WORK.PLOT2 has 16 observations and 6 variables.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+199
+200        proc sgplot data=work.plot2;
+201        	title Suicides by Year and Country;
+202        	series x=year y=suicides_100k_pop_tot/ group=country;
+203        	yaxis label = 'Suicides Per 100,000 People';
+204        	xaxis label = 'Year';
+205        run;
+NOTE: Listing image output written to ./ods_output/sgplot.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.18 seconds
+      
+
+206
+207        proc sgplot data=work.plot2;
+208        	title Suicides by Country;
+209        	vbox suicides_100k_pop_tot/ group=country;
+210        	yaxis label = 'Suicides Per 100,000 People';
+211        run;
+NOTE: Listing image output written to ./ods_output/sgplot1.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.12 seconds
+      
+
+212
+213        proc sgplot data=work.plot2;
+214        	title Suicides Per Year;
+215        	vbox suicides_100k_pop_tot/ group=year;
+216        	yaxis label = 'Suicides Per 100,000 People';
+217        run;
+NOTE: Listing image output written to ./ods_output/sgplot2.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.08 seconds
+      cpu time            0.08 seconds
+      
+
+218
+219        * Analyze suicides by year and sex;
+220        proc report data=data.suicide out=work.plot3;
+221        	title Suicides by Year and Sex;
+222        	column sex year suicides_no population suicides_100k_pop_tot;
+223        	define sex/group;
+224        	define year/group;
+225        	define suicides_no/analysis format=comma12.;
+226        	define population/analysis format=comma12.;
+227        	define suicides_100k_pop_tot/computed;
+228        	compute suicides_100k_pop_tot;
+229        		suicides_100k_pop_tot = _c3_ * 100000/_c4_;
+230        	endcomp;
+231        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+232        				 	"Greece", "Mexico", "Singapore");
+233        run;
+
+NOTE: There were 96 observations read from the data set DATA.SUICIDE.
+      WHERE country in ('Argentina', 'United States', 'United Kingdom', 'Belgium', 'Brazil', 'Greece', 'Mexico', 
+      'Singapore');
+NOTE: The data set WORK.PLOT3 has 4 observations and 6 variables.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+234
+235        proc sgplot data=work.plot3;
+236        	title Suicides by Year and Sex;
+237        	series x=year y=suicides_100k_pop_tot/ group=sex;
+238        	yaxis label = 'Suicides Per 100,000 People';
+239        	xaxis label = 'Year';
+240        run;
+NOTE: Listing image output written to ./ods_output/sgplot3.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.10 seconds
+      cpu time            0.10 seconds
+      
+
+241
+242        * Analyze suicides by age;
+243        proc report data=data.suicide out=work.plot4;
+244        	title Suicides by Age and Year;
+245        	column age year suicides_no population suicides_100k_pop_tot;
+246        	define age/group;
+247        	define year/group;
+248        	define suicides_no/analysis format=comma12.;
+249        	define population/analysis format=comma12.;
+250        	define suicides_100k_pop_tot/computed;
+251        	compute suicides_100k_pop_tot;
+252        		suicides_100k_pop_tot = _c3_ * 100000/_c4_;
+253        	endcomp;
+254        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+255        				 	"Greece", "Mexico", "Singapore");
+256        run;
+
+NOTE: There were 96 observations read from the data set DATA.SUICIDE.
+      WHERE country in ('Argentina', 'United States', 'United Kingdom', 'Belgium', 'Brazil', 'Greece', 'Mexico', 
+      'Singapore');
+NOTE: The data set WORK.PLOT4 has 6 observations and 6 variables.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+257
+258        proc sgplot data=work.plot4;
+259        	title Suicides per 100,000 people by Year and Age;
+260        	series x=year y=suicides_100k_pop_tot/ group=age;
+261        	yaxis label = 'Suicides Per 100,000 People';
+262        	xaxis label = 'Year';
+263        run;
+NOTE: Listing image output written to ./ods_output/sgplot4.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.11 seconds
+      cpu time            0.12 seconds
+      
+
+264
+265        * Analyze suicides by country and age;
+266        proc report data=data.suicide out=work.plot5;
+267        	title Suicides by Country and Age;
+268        	column country age suicides_no population suicides_100k_pop_tot;
+269        	define age/group;
+270        	define country/group;
+271        	define suicides_no/analysis format=comma12.;
+272        	define population/analysis format=comma12.;
+273        	define suicides_100k_pop_tot/computed;
+274        	compute suicides_100k_pop_tot;
+275        		suicides_100k_pop_tot = _c3_ * 100000/_c4_;
+276        	endcomp;
+277        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+278        				 	"Greece", "Mexico", "Singapore");
+279        run;
+
+NOTE: There were 96 observations read from the data set DATA.SUICIDE.
+      WHERE country in ('Argentina', 'United States', 'United Kingdom', 'Belgium', 'Brazil', 'Greece', 'Mexico', 
+      'Singapore');
+NOTE: The data set WORK.PLOT5 has 24 observations and 6 variables.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+280
+281        proc sgpanel data=work.plot5;
+282        	panelby country / novarname;
+283        	vbar age / response=suicides_100k_pop_tot categoryorder=respasc;
+284        	label suicides_100k_pop_tot = 'Suicides Per 100,000 People';
+285        	label age = 'Age';
+286        run;
+NOTE: Listing image output written to ./ods_output/sgpanel.svg.
+NOTE: PROCEDURE SGPANEL used (Total process time):
+      real time           0.40 seconds
+      cpu time            0.40 seconds
+      
+
+287
+288        * Analyze generational differences in suicide;
+289        proc report data=data.suicide out=work.plot7;
+290        	title Suicides by Generation;
+291        	column country generation suicides_no population suicides_100k_pop_tot;
+292        	define country/group;
+293        	define generation/group;
+294        	define suicides_no/analysis sum format=comma12. 'suicides_no_sum';
+295        	define population/analysis sum format=comma12. 'population_sum';
+296        	define suicides_100k_pop_tot/computed;
+297        	compute suicides_100k_pop_tot;
+298        		suicides_100k_pop_tot = _c3_ * 100000/_c4_;
+299        	endcomp;
+300        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+301        				 	"Greece", "Mexico", "Singapore");
+302
+303        proc sgpanel data=work.plot7;
+
+NOTE: There were 96 observations read from the data set DATA.SUICIDE.
+      WHERE country in ('Argentina', 'United States', 'United Kingdom', 'Belgium', 'Brazil', 'Greece', 'Mexico', 
+      'Singapore');
+NOTE: The data set WORK.PLOT7 has 24 observations and 6 variables.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+304        	panelby country / novarname;
+305        	vbar generation / response=suicides_100k_pop_tot categoryorder=respasc;
+306        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+307        				 	"Greece", "Mexico", "Singapore");
+308        	label suicides_100k_pop_tot = 'Suicides Per 100,000 People';
+309        	label generation = "Generation";
+310        run;
+NOTE: Listing image output written to ./ods_output/sgpanel1.svg.
+NOTE: PROCEDURE SGPANEL used (Total process time):
+      real time           0.49 seconds
+      cpu time            0.49 seconds
+      
+
+311
+312        * Analyze the relationship between suicides and GDP per capita;
+313        proc report data=data.suicide out=work.plot6;
+314        	title Suicides by GDP Per Capita;
+315        	column country year suicides_no population suicides_100k_pop_tot gdp_per_capita____;
+316        	define year/group;
+317        	define country/group;
+318        	define gdp_per_capita____ /analysis mean format=comma12.;
+319        	define suicides_no/analysis format=comma12.;
+320        	define population/analysis format=comma12.;
+321        	define suicides_100k_pop_tot/computed;
+322        	compute suicides_100k_pop_tot;
+323        		suicides_100k_pop_tot = _c3_ * 100000/_c4_;
+324        	endcomp;
+325        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+326        				 	"Greece", "Mexico", "Singapore");
+327        run;
+
+NOTE: There were 96 observations read from the data set DATA.SUICIDE.
+      WHERE country in ('Argentina', 'United States', 'United Kingdom', 'Belgium', 'Brazil', 'Greece', 'Mexico', 
+      'Singapore');
+NOTE: The data set WORK.PLOT6 has 16 observations and 7 variables.
+NOTE: PROCEDURE REPORT used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+328
+329        proc sgplot data=work.plot6;
+330        	scatter x=gdp_per_capita____ y=suicides_100k_pop_tot / group=country;
+331        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+332        				 	"Greece", "Mexico", "Singapore");
+333        	yaxis label = 'Suicides Per 100,000 People';
+334        	xaxis label = 'GDP Per Capita';
+335        run;
+NOTE: Listing image output written to ./ods_output/sgplot5.svg.
+NOTE: PROCEDURE SGPLOT used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.12 seconds
+      
+
+336
+337        proc sgpanel data=work.plot6;
+338        	panelby country / novarname;
+339        	scatter x=gdp_per_capita____ y=suicides_100k_pop_tot;
+340        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+341        				 	"Greece", "Mexico", "Singapore");
+342        	label suicides_100k_pop_tot = 'Suicides Per 100,000 People';
+343        	label gdp_per_capita____ = 'GDP Per Capita';
+344        run;
+NOTE: Listing image output written to ./ods_output/sgpanel2.svg.
+NOTE: PROCEDURE SGPANEL used (Total process time):
+      real time           0.12 seconds
+      cpu time            0.12 seconds
+      
+
+345
+346        * Determine the relationship between suicides and population, HDI and GDP;
+347        proc corr data=data.suicide;
+348        	title ' ';
+349        	var suicides_no population HDI_for_year gdp_per_capita____;
+350        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+351        				 	"Greece", "Mexico", "Singapore");
+352
+353        proc sgscatter data=data.suicide;
+NOTE: PROCEDURE CORR used (Total process time):
+      real time           0.00 seconds
+      cpu time            0.00 seconds
+      
+
+354        	matrix suicides_no population HDI_for_year gdp_per_capita____ /group=country diagonal=(histogram kernel);
+355        	where country in ("Argentina", "United States", "United Kingdom", "Belgium", "Brazil",
+356        				 	"Greece", "Mexico", "Singapore");
+357        	label suicides_no = 'Number of Suicides';
+358        	label population = 'Population';
+359        	label HDI_for_year = 'HDI';
+360        	label gdp_per_capita____ = 'GDP Per Capita';
+361        run;
+NOTE: PROCEDURE SGSCATTER used (Total process time):
+      real time           0.20 seconds
+      cpu time            0.20 seconds
+      
+

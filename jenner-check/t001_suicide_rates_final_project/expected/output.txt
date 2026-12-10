@@ -1,0 +1,244 @@
+                                                   The Jenner System             05:26 Thursday, December 10, 2026     1
+
+--------------------------------------------- country=Argentina year=1995 ----------------------------------------------
+
+                                                                                               gdp_
+                                                                                     HDI_      per_
+                                                          suicides_                  for_    capita_    suicides_
+       Obs    sex       age            generation             no       population    year      ___       100k_pop
+
+         1    female    15-24 years    Generation X           105         594810     .         9000       17.653
+         2    female    35-54 years    Boomers                163         443265     .         9000       36.773
+         3    female    75+ years      G.I. Generation         69        1100509     .         9000        6.270
+         4    male      15-24 years    Generation X          1784        1558253     .         9000      114.487
+         5    male      35-54 years    Boomers               1546        1856009     .         9000       83.297
+         6    male      75+ years      G.I. Generation        510         503819     .         9000      101.227
+
+--------------------------------------------- country=Argentina year=2005 ----------------------------------------------
+
+                                                                                               gdp_
+                                                                                     HDI_      per_
+                                                         suicides_                   for_    capita_    suicides_
+      Obs    sex       age            generation             no       population     year      ___       100k_pop
+
+        7    female    15-24 years    Generation X           767        2845036     0.715     12000       26.959
+        8    female    35-54 years    Boomers                668        2620545     0.712     12000       25.491
+        9    female    75+ years      G.I. Generation         74        1127284     0.734     12000        6.564
+       10    male      15-24 years    Generation X          1189        2018841     0.761     12000       58.895
+       11    male      35-54 years    Boomers                422         580477     0.715     12000       72.699
+       12    male      75+ years      G.I. Generation        720        2571684     0.757     12000       27.997
+
+---------------------------------------------- country=Belgium year=1995 -----------------------------------------------
+
+                                                                                               gdp_
+                                                                                     HDI_      per_
+                                                          suicides_                  for_    capita_    suicides_
+       Obs    sex       age            generation             no       population    year      ___       100k_pop
+
+        13    female    15-24 years    Generation X           655        1818126     .        14000       36.026
+        14    female    35-54 years    Boomers                 95        1655445     .        14000        5.739
+        15    female    75+ years      G.I. Generation        372        2136490     .        14000       17.412
+        16    male      15-24 years    Generation X           417         454466     .        14000       91.756
+        17    male      35-54 years    Boomers               1243        1498587     .        14000       82.945
+        18    male      75+ years      G.I. Generation        928        2069152     .        14000       44.849
+
+---------------------------------------------- country=Belgium year=2005 -----------------------------------------------
+
+                                                                                              gdp_
+                                                                                    HDI_      per_
+                                                        suicides_                   for_    capita_    suicides_
+        Obs    sex       age            generation          no       population     year      ___       100k_pop
+
+         19    female    15-24 years    Generation X        58          537982     0.802     17000       10.781
+         20    female    35-54 years    Boomers            368         2504518     0.735     17000       14.693
+
+                                          Frequency of Observations by Country   05:26 Thursday, December 10, 2026     2
+
+                                                   The FREQ Procedure
+
+                                              country           Frequency
+                                              ---------------------------
+                                              Argentina               12
+                                              Belgium                 12
+                                              Brazil                  12
+                                              Greece                  12
+                                              Mexico                  12
+                                              Singapore               12
+                                              United Kingdom          12
+                                              United States           12
+                                     Frequency of Observations by Country and Year                                     3
+                                                                                 05:26 Thursday, December 10, 2026
+
+     --------------------------------------------------------------------------------------------------------------
+     |                            |                                    country                                    |
+     |                            |-------------------------------------------------------------------------------|
+     |                            |           |         |        |        |        |           | United  | United |
+     |                            | Argentina | Belgium | Brazil | Greece | Mexico | Singapore | Kingdom | States |
+     |                            |-----------+---------+--------+--------+--------+-----------+---------+--------|
+     |                            |   Freq    |  Freq   |  Freq  |  Freq  |  Freq  |   Freq    |  Freq   |  Freq  |
+     |----------------------------+-----------+---------+--------+--------+--------+-----------+---------+--------|
+     |year                        |           |         |        |        |        |           |         |        |
+     |----------------------------|           |         |        |        |        |           |         |        |
+     |1995                        |       6.00|     6.00|    6.00|    6.00|    6.00|       6.00|     6.00|    6.00|
+     |----------------------------+-----------+---------+--------+--------+--------+-----------+---------+--------|
+     |2005                        |       6.00|     6.00|    6.00|    6.00|    6.00|       6.00|     6.00|    6.00|
+     --------------------------------------------------------------------------------------------------------------
+
+                                                    Suicides by Year             05:26 Thursday, December 10, 2026     4
+
+                                                                                   suicides_
+                                                                                   100k_pop_
+                                 year  country          suicides_no    population        tot
+                                 1995  Argentina              4,177     6,056,665  68.965346
+                                       Belgium                3,710     9,632,266  38.516378
+                                       Brazil                 5,050     9,254,809  54.566226
+                                       Greece                 2,696     7,870,142  34.256053
+                                       Mexico                 4,501     8,557,608  52.596473
+                                       Singapore              7,521    10,876,384   69.14982
+                                       United Kingdom         4,646     9,546,618  48.666449
+                                       United States          3,551    10,692,148  33.211287
+                                 2005  Argentina              3,840    11,763,867  32.642328
+                                       Belgium                3,654    10,164,420  35.948928
+                                       Brazil                 4,761    10,695,438  44.514306
+                                       Greece                 4,132    11,645,443   35.48169
+                                       Mexico                 6,281    11,956,889  52.530386
+                                       Singapore              2,997     7,718,918  38.826685
+                                       United Kingdom         4,015     9,662,265  41.553404
+                                       United States          4,269     8,857,812  48.194746
+                                                Suicides by Year and Sex         05:26 Thursday, December 10, 2026     5
+
+                                                                               suicides_
+                                                                               100k_pop_
+                                sex          year   suicides_no    population        tot
+                                female       1995         6,080    32,196,754  18.883891
+                                             2005        10,104    42,449,110  23.802619
+                                male         1995        29,772    40,289,886  73.894476
+                                             2005        23,845    40,015,942  59.588751
+                                                Suicides by Age and Year         05:26 Thursday, December 10, 2026     6
+
+                                                                                  suicides_
+                                                                                  100k_pop_
+                             age                year   suicides_no    population        tot
+                             15-24 years        1995        13,578    23,325,795  58.210235
+                                                2005        11,318    32,318,536  35.020151
+                             35-54 years        1995        12,270    25,507,783  48.102965
+                                                2005        11,483    24,511,552  46.847299
+                             75+ years          1995        10,004    23,653,062  42.294735
+                                                2005        11,148    25,634,964  43.487481
+                                              Suicides by Country and Age        05:26 Thursday, December 10, 2026     7
+
+                                                                                    suicides_
+                                                                                    100k_pop_
+                          country         age            suicides_no    population        tot
+                          Argentina       15-24 years          3,845     7,016,940  54.795965
+                                          35-54 years          2,799     5,500,296   50.88817
+                                          75+ years            1,373     5,303,296   25.88956
+                          Belgium         15-24 years          1,883     5,572,956  33.788173
+                                          35-54 years          2,772     6,773,779  40.922504
+                                          75+ years            2,709     7,449,951  36.362655
+                          Brazil          15-24 years          3,527     6,521,100  54.085967
+                                          35-54 years          3,540     5,843,067  60.584621
+                                          75+ years            2,744     7,586,080  36.171514
+                          Greece          15-24 years          1,888     8,366,843  22.565261
+                                          35-54 years          3,595     7,972,707  45.091335
+                                          75+ years            1,345     3,176,035    42.3484
+                          Mexico          15-24 years          3,656     7,419,805  49.273532
+                                          35-54 years          3,543     6,289,892  56.328471
+                                          75+ years            3,583     6,804,800  52.654009
+                          Singapore       15-24 years          4,255     7,400,892   57.49307
+                                          35-54 years          2,826     5,446,474   51.88678
+                                          75+ years            3,437     5,747,936  59.795377
+                          United Kingdom  15-24 years          3,591     7,853,685  45.723759
+                                          35-54 years          2,380     4,608,350  51.645383
+                                          75+ years            2,690     6,746,848   39.87047
+                          United States   15-24 years          2,251     5,492,110  40.986069
+                                          35-54 years          2,298     7,584,770  30.297557
+                                          75+ years            3,271     6,473,080  50.532359
+                                                 Suicides by Generation          05:26 Thursday, December 10, 2026     8
+
+                                                                                      suicides_
+                                                          suicides_no_  population_s  100k_pop_
+                        country         generation                 sum            um        tot
+                        Argentina       Boomers                  2,799     5,500,296   50.88817
+                                        G.I. Generation          1,373     5,303,296   25.88956
+                                        Generation X             3,845     7,016,940  54.795965
+                        Belgium         Boomers                  2,772     6,773,779  40.922504
+                                        G.I. Generation          2,709     7,449,951  36.362655
+                                        Generation X             1,883     5,572,956  33.788173
+                        Brazil          Boomers                  3,540     5,843,067  60.584621
+                                        G.I. Generation          2,744     7,586,080  36.171514
+                                        Generation X             3,527     6,521,100  54.085967
+                        Greece          Boomers                  3,595     7,972,707  45.091335
+                                        G.I. Generation          1,345     3,176,035    42.3484
+                                        Generation X             1,888     8,366,843  22.565261
+                        Mexico          Boomers                  3,543     6,289,892  56.328471
+                                        G.I. Generation          3,583     6,804,800  52.654009
+                                        Generation X             3,656     7,419,805  49.273532
+                        Singapore       Boomers                  2,826     5,446,474   51.88678
+                                        G.I. Generation          3,437     5,747,936  59.795377
+                                        Generation X             4,255     7,400,892   57.49307
+                        United Kingdom  Boomers                  2,380     4,608,350  51.645383
+                                        G.I. Generation          2,690     6,746,848   39.87047
+                                        Generation X             3,591     7,853,685  45.723759
+                        United States   Boomers                  2,298     7,584,770  30.297557
+                                        G.I. Generation          3,271     6,473,080  50.532359
+                                        Generation X             2,251     5,492,110  40.986069
+                                               Suicides by GDP Per Capita        05:26 Thursday, December 10, 2026     9
+
+                                                                            suicides_
+                                                                            100k_pop_  gdp_per_capi
+                     country              year   suicides_no    population        tot        ta____
+                     Argentina            1995         4,177     6,056,665  68.965346         9,000
+                                          2005         3,840    11,763,867  32.642328        12,000
+                     Belgium              1995         3,710     9,632,266  38.516378        14,000
+                                          2005         3,654    10,164,420  35.948928        17,000
+                     Brazil               1995         5,050     9,254,809  54.566226         7,000
+                                          2005         4,761    10,695,438  44.514306        10,000
+                     Greece               1995         2,696     7,870,142  34.256053        20,000
+                                          2005         4,132    11,645,443   35.48169        23,000
+                     Mexico               1995         4,501     8,557,608  52.596473         8,000
+                                          2005         6,281    11,956,889  52.530386        11,000
+                     Singapore            1995         7,521    10,876,384   69.14982        25,000
+                                          2005         2,997     7,718,918  38.826685        28,000
+                     United Kingdom       1995         4,646     9,546,618  48.666449        11,000
+                                          2005         4,015     9,662,265  41.553404        14,000
+                     United States        1995         3,551    10,692,148  33.211287        15,000
+                                          2005         4,269     8,857,812  48.194746        18,000
+                                                                                 05:26 Thursday, December 10, 2026    10
+
+                                                   The CORR Procedure
+
+                         4  Variables:  suicides_no population HDI_for_year gdp_per_capita____
+
+
+                                                   Simple Statistics
+
+           Variable                   N           Mean       Std Dev         Sum       Minimum        Maximum
+
+           suicides_no               96      727.09375     636.35343       69801      36.00000     2777.00000
+           population                96  1614080.12500  756547.09055   154951692  317176.00000  2860906.00000
+           HDI_for_year              48        0.79208       0.05791    38.02000       0.70700        0.89900
+           gdp_per_capita____        96    15125.00000    6092.70487     1452000    7000.00000    28000.00000
+
+
+                                           Pearson Correlation Coefficients
+                                              Prob > |r| under H0: Rho=0
+                                                 Number of Observations
+
+                                         suicides_no    population  HDI_for_year  gdp_per_capita____
+
+                    suicides_no              1.00000       0.50616       0.23980            -0.03158
+                                                            <.0001        0.1007              0.7601
+                                                  96            96            48                  96
+
+                    population               0.50616       1.00000      -0.16686             0.01096
+                                              <.0001                      0.2570              0.9156
+                                                  96            96            48                  96
+
+                    HDI_for_year             0.23980      -0.16686       1.00000            -0.16956
+                                              0.1007        0.2570                            0.2493
+                                                  48            48            48                  48
+
+                    gdp_per_capita____      -0.03158       0.01096      -0.16956             1.00000
+                                              0.7601        0.9156        0.2493
+                                                  96            96            48                  96
