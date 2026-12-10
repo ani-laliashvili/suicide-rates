@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_suicide_rates_final_project",
+  "source_file": "Laliashvili_Final_Project.sas",
+  "source_blob_sha": "b49b5128bc3f9b450f40da369fd3fbe1f4da748b",
+  "source_commit": "12ecda3b9d7695d4ab7d770b576dab04bd9494c3",
+  "notes": "Full analysis script (PRINT, FREQ, TABULATE, REPORT, SGPLOT, SGPANEL, CORR, SGSCATTER). Only the libname and PROC IMPORT lines were replaced: autoexec.sas assigns the library and builds data.suicide from 96 inline sample rows (8 countries) in place of master.csv."
+}
